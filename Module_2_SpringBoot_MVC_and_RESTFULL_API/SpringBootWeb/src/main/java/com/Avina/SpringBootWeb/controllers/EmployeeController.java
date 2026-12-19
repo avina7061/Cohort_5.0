@@ -2,6 +2,9 @@ package com.Avina.SpringBootWeb.controllers;
 
 
 import com.Avina.SpringBootWeb.dto.EmployeeDTO;
+import com.Avina.SpringBootWeb.entities.EmployeeEntity;
+import com.Avina.SpringBootWeb.repositories.EmployeeRepository;
+import jakarta.persistence.Entity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -11,14 +14,20 @@ import java.util.List;
 @RequestMapping(path = "/employee")
 public class EmployeeController {
 
+    private final EmployeeRepository employeeRepository;
+
+    public EmployeeController(EmployeeRepository employeeRepository) {
+        this.employeeRepository = employeeRepository;
+    }
+
     @GetMapping(path = "/getSecretMessage")
     public String getMySuperSecretMessage(){
         return "Secret message : HR$#54JSH72#$";
     }
 
     @GetMapping("/{employeeId}")
-    public EmployeeDTO getEmployeeById(@PathVariable Long employeeId){
-        return new EmployeeDTO(employeeId,true,"avinash","avinashchy73@gmail.com", LocalDate.of(2024,05,01),22);
+    public EmployeeEntity getEmployeeById(@PathVariable Long employeeId){
+        return employeeRepository.findById(employeeId).orElse(null);
     }
 /*
  Note: I am not manually converting the Java object into JSON. Jackson automatically converts the Java object into JSON,
@@ -26,14 +35,13 @@ public class EmployeeController {
 */
 
     @GetMapping(path = "/employees")
-    public String getAllEmployees(@RequestParam(required = false) int age, @RequestParam(required = false) String sortBy){
-        return "Hi age: "+age+" "+sortBy;
+    public List<EmployeeEntity> getAllEmployees(@RequestParam(required = false) Integer age, @RequestParam(required = false) String sortBy){
+        return employeeRepository.findAll();
     }
 
     @PostMapping
-    public EmployeeDTO createNewEmployee(@RequestBody EmployeeDTO inputEmployee){
-        inputEmployee.setId(100L);
-        return inputEmployee;
+    public EmployeeEntity createNewEmployee(@RequestBody EmployeeEntity inputEmployee){
+       return employeeRepository.save(inputEmployee);
     }
 
     @PutMapping

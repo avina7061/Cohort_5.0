@@ -7,7 +7,7 @@ public class EmployeeDTO {
     private Long id;
     private String name;
     private String email;
-    private int age;
+    private Integer age;
     private LocalDate localDate;
     private boolean isActive;
 
