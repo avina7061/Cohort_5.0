@@ -4,6 +4,7 @@ package com.Avina.SpringBootWeb.controllers;
 import com.Avina.SpringBootWeb.dto.EmployeeDTO;
 import com.Avina.SpringBootWeb.entities.EmployeeEntity;
 import com.Avina.SpringBootWeb.repositories.EmployeeRepository;
+import com.Avina.SpringBootWeb.services.EmployeeService;
 import jakarta.persistence.Entity;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,10 +15,10 @@ import java.util.List;
 @RequestMapping(path = "/employee")
 public class EmployeeController {
 
-    private final EmployeeRepository employeeRepository;
+    private final EmployeeService employeeService;
 
-    public EmployeeController(EmployeeRepository employeeRepository) {
-        this.employeeRepository = employeeRepository;
+    public EmployeeController(EmployeeService employeeService) {
+        this.employeeService = employeeService;
     }
 
     @GetMapping(path = "/getSecretMessage")
@@ -26,8 +27,8 @@ public class EmployeeController {
     }
 
     @GetMapping("/{employeeId}")
-    public EmployeeEntity getEmployeeById(@PathVariable Long employeeId){
-        return employeeRepository.findById(employeeId).orElse(null);
+    public EmployeeDTO getEmployeeById(@PathVariable Long employeeId){
+        return employeeService.getEmployeeById(employeeId);
     }
 /*
  Note: I am not manually converting the Java object into JSON. Jackson automatically converts the Java object into JSON,
@@ -35,13 +36,13 @@ public class EmployeeController {
 */
 
     @GetMapping(path = "/employees")
-    public List<EmployeeEntity> getAllEmployees(@RequestParam(required = false) Integer age, @RequestParam(required = false) String sortBy){
-        return employeeRepository.findAll();
+    public List<EmployeeDTO> getAllEmployees(@RequestParam(required = false) Integer age, @RequestParam(required = false) String sortBy){
+        return employeeService.getAllEmployee();
     }
 
     @PostMapping
-    public EmployeeEntity createNewEmployee(@RequestBody EmployeeEntity inputEmployee){
-       return employeeRepository.save(inputEmployee);
+    public EmployeeDTO createNewEmployee(@RequestBody EmployeeDTO inputEmployee){
+       return employeeService.createNewEmployee(inputEmployee);
     }
 
     @PutMapping

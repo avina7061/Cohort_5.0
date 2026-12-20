@@ -2,6 +2,7 @@ package com.Avina.SpringBootWeb.dto;
 
 import java.time.LocalDate;
 
+
 public class EmployeeDTO {
 
     private Long id;
@@ -18,6 +19,10 @@ public class EmployeeDTO {
         this.email = email;
         this.localDate = localDate;
         this.age = age;
+    }
+
+    // No-argument constructor (required by ModelMapper)
+    public EmployeeDTO() {
     }
 
     public String getName() {
